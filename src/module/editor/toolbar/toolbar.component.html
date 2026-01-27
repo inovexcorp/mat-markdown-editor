@@ -1,9 +1,7 @@
 <mat-toolbar
   [color]="options.toolbarColor"
   *ngIf="!options.hideToolbar && options?.mode != 'preview'"
-  fxLayout="row"
-  fxLayoutAlign="start center"
-  fxLayoutGap="5px"
+  class="toolbar"
 >
   <div class="btn-group">
     <button
@@ -116,7 +114,7 @@
     </button>
   </div>
 
-  <span fxFlex></span>
+  <span class="flex-spacer"></span>
 
   <div class="btn-group pull-right hide-split">
     <button
