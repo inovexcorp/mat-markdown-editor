@@ -47,9 +47,9 @@
     "gh-got": "^8.1.0",
     "gulp-cli": "^2.3.0",
     "jest-cli": "^24.3.1",
-    "rxjs": "~6.6.7",
-    "tslib": "^2.0.0",
-    "zone.js": "~0.11.4"
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.0",
+    "zone.js": "~0.12.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^14.2.13",
@@ -101,9 +101,9 @@
     "source-map-loader": "0.2.4",
     "to-string-loader": "1.1.5",
     "travis-status": "3.0.1",
-    "ts-node": "~7.0.0",
+    "ts-node": "~10.7.0",
     "tslint": "~6.1.0",
-    "typescript": "~4.6.4",
+    "typescript": "~4.9.5",
     "yargs": "13.2.2"
   },
   "engines": {
