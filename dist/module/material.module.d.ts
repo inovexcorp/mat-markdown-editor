@@ -1,2 +1,36 @@
+import * as i0 from "@angular/core";
+import * as i1 from "@angular/material/legacy-autocomplete";
+import * as i2 from "@angular/material/legacy-button";
+import * as i3 from "@angular/material/button-toggle";
+import * as i4 from "@angular/material/legacy-card";
+import * as i5 from "@angular/material/legacy-checkbox";
+import * as i6 from "@angular/material/legacy-chips";
+import * as i7 from "@angular/material/stepper";
+import * as i8 from "@angular/material/datepicker";
+import * as i9 from "@angular/material/legacy-dialog";
+import * as i10 from "@angular/material/expansion";
+import * as i11 from "@angular/material/grid-list";
+import * as i12 from "@angular/material/icon";
+import * as i13 from "@angular/material/legacy-input";
+import * as i14 from "@angular/material/legacy-list";
+import * as i15 from "@angular/material/legacy-menu";
+import * as i16 from "@angular/material/core";
+import * as i17 from "@angular/material/legacy-paginator";
+import * as i18 from "@angular/material/legacy-progress-bar";
+import * as i19 from "@angular/material/legacy-progress-spinner";
+import * as i20 from "@angular/material/legacy-radio";
+import * as i21 from "@angular/material/legacy-select";
+import * as i22 from "@angular/material/sidenav";
+import * as i23 from "@angular/material/legacy-slider";
+import * as i24 from "@angular/material/legacy-slide-toggle";
+import * as i25 from "@angular/material/legacy-snack-bar";
+import * as i26 from "@angular/material/sort";
+import * as i27 from "@angular/material/legacy-table";
+import * as i28 from "@angular/material/legacy-tabs";
+import * as i29 from "@angular/material/toolbar";
+import * as i30 from "@angular/material/legacy-tooltip";
 export declare class MaterialModule {
+    static ɵfac: i0.ɵɵFactoryDeclaration<MaterialModule, never>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<MaterialModule, never, [typeof i1.MatLegacyAutocompleteModule, typeof i2.MatLegacyButtonModule, typeof i3.MatButtonToggleModule, typeof i4.MatLegacyCardModule, typeof i5.MatLegacyCheckboxModule, typeof i6.MatLegacyChipsModule, typeof i7.MatStepperModule, typeof i8.MatDatepickerModule, typeof i9.MatLegacyDialogModule, typeof i10.MatExpansionModule, typeof i11.MatGridListModule, typeof i12.MatIconModule, typeof i13.MatLegacyInputModule, typeof i14.MatLegacyListModule, typeof i15.MatLegacyMenuModule, typeof i16.MatNativeDateModule, typeof i17.MatLegacyPaginatorModule, typeof i18.MatLegacyProgressBarModule, typeof i19.MatLegacyProgressSpinnerModule, typeof i20.MatLegacyRadioModule, typeof i16.MatRippleModule, typeof i21.MatLegacySelectModule, typeof i22.MatSidenavModule, typeof i23.MatLegacySliderModule, typeof i24.MatLegacySlideToggleModule, typeof i25.MatLegacySnackBarModule, typeof i26.MatSortModule, typeof i27.MatLegacyTableModule, typeof i28.MatLegacyTabsModule, typeof i29.MatToolbarModule, typeof i30.MatLegacyTooltipModule], [typeof i1.MatLegacyAutocompleteModule, typeof i2.MatLegacyButtonModule, typeof i3.MatButtonToggleModule, typeof i4.MatLegacyCardModule, typeof i5.MatLegacyCheckboxModule, typeof i6.MatLegacyChipsModule, typeof i7.MatStepperModule, typeof i8.MatDatepickerModule, typeof i9.MatLegacyDialogModule, typeof i10.MatExpansionModule, typeof i11.MatGridListModule, typeof i12.MatIconModule, typeof i13.MatLegacyInputModule, typeof i14.MatLegacyListModule, typeof i15.MatLegacyMenuModule, typeof i16.MatNativeDateModule, typeof i17.MatLegacyPaginatorModule, typeof i18.MatLegacyProgressBarModule, typeof i19.MatLegacyProgressSpinnerModule, typeof i20.MatLegacyRadioModule, typeof i16.MatRippleModule, typeof i21.MatLegacySelectModule, typeof i22.MatSidenavModule, typeof i23.MatLegacySliderModule, typeof i24.MatLegacySlideToggleModule, typeof i25.MatLegacySnackBarModule, typeof i26.MatSortModule, typeof i27.MatLegacyTableModule, typeof i28.MatLegacyTabsModule, typeof i29.MatToolbarModule, typeof i30.MatLegacyTooltipModule]>;
+    static ɵinj: i0.ɵɵInjectorDeclaration<MaterialModule>;
 }

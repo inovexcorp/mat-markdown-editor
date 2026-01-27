@@ -18,15 +18,17 @@ View it in action at https://mat-markdown-editor.firebaseapp.com
 Edit on StackBlitz: https://stackblitz.com/edit/angular-w4tejv
 
 ## Dependencies
-* [Angular](https://angular.io) (*requires* Angular 2 or higher, tested with 2.0.0)
+* [Angular](https://angular.io) (*requires* Angular 15 or higher, tested with 15.2.11)
 * [Angular Material](https://material.angular.io/)
 
 ## Installation
 Install above dependencies via *npm*. 
 
-Now install `mat-markdown-editor` via:
-```shell
-npm install --save mat-markdown-editor
+Since this is a forked repo, you cannot install the main repo via `npm install`. Add the following line to your `package.json`:
+```json
+{
+  "mat-markdown-editor": "git+https://github.com/alvarezr/mat-markdown-editor.git",
+}
 ```
 
 Add the following to your `index.html` (or [configure](https://nitayneeman.com/posts/how-to-add-third-party-library-in-angular-cli/) via `angular-cli.json`)
@@ -128,15 +130,15 @@ All options can be found [here](https://github.com/michaeldoye/mat-markdown-edit
 
 ## Run Demo App Locally
 
-- [clone this repo](https://github.com/michaeldoye/mat-markdown-editor.git) by running
+- [clone this repo](https://github.com/alvarezr/mat-markdown-editor.git) by running
 ```bash
-$ git clone https://github.com/michaeldoye/mat-markdown-editor.git
+$ git clone https://github.com/alvarezr/mat-markdown-editor.git
 ```
 
-- link the **mat-markdown-editor** package
+- build the main app
 
 ```bash
-$ gulp link
+$ gulp build
 ```
 
 - navigate to the demo app directory
@@ -164,11 +166,10 @@ $ ng serve --open
 
 ## Development
 
-1. clone this [repo](https://github.com/michaeldoye/mat-markdown-editor.git)
+1. clone this [repo](https://github.com/alvarezr/mat-markdown-editor.git)
 2. Install the dependencies by running `npm i`
 3. build the library `npm run build` or `gulp build`
-4. Link the library `gulp link`
- 5. Navigate to the demo app's directory
+4. Navigate to the demo app's directory
   - `cd demo`
   _ `npm i`
   _ `npm start`

@@ -2,6 +2,7 @@
 
 # compiled output
 /tmp
+.angular
 
 # dependencies
 /node_modules
