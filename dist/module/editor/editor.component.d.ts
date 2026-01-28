@@ -2,6 +2,7 @@ import { AfterViewInit, OnInit, OnDestroy, ElementRef } from '@angular/core';
 import { ControlValueAccessor, Validator, AbstractControl, ValidationErrors } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MatMarkdownEditorOptions } from '../lib.interface';
+import * as i0 from "@angular/core";
 export declare class MatMarkdownEditorComponent implements ControlValueAccessor, Validator, OnInit, AfterViewInit, OnDestroy {
     required: boolean;
     maxlength: number;
@@ -31,4 +32,6 @@ export declare class MatMarkdownEditorComponent implements ControlValueAccessor,
     onFullScreen(isFullScreen: boolean): void;
     previewPanelClick(event: Event): void;
     ngOnDestroy(): any;
+    static ɵfac: i0.ɵɵFactoryDeclaration<MatMarkdownEditorComponent, [{ attribute: "required"; }, { attribute: "maxlength"; }, null]>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<MatMarkdownEditorComponent, "mat-markdown-editor", never, { "options": "options"; }, {}, never, never, false, never>;
 }

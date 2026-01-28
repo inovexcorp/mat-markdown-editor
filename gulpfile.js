@@ -1,5 +1,3 @@
-//require('@angular/compiler-cli');
-const ngFsUtils = require('@angular/compiler-cli/src/ngtsc/file_system')
 const _ = require('lodash');
 const del = require('del');
 const acolors = require('ansi-colors');
@@ -24,16 +22,22 @@ const pump = require('pump');
 
 /** Testing/Code Coverage */
 const gulpCoveralls = require('gulp-coveralls');
-const jestCli = require('jest-cli');
 
 /** To order tasks */
 const runSequence = require('run-sequence');
 
 /** To compile & bundle the library with Angular & Rollup */
-const ngc = async (args) => new Promise((resolve, reject)=>{// Promisify version of the ngc compiler
-  ngFsUtils.setFileSystem(new ngFsUtils.NodeJSFileSystem());
-  let exitCode = require('@angular/compiler-cli/src/main').main(args);
-  resolve(exitCode);
+const ngc = (args) => new Promise((resolve, reject) => {
+  // Use ngc CLI via child_process instead of internal APIs (which are no longer exported in Angular 15+)
+  const ngcPath = helpers.root('node_modules', '.bin', 'ngc');
+  const { spawn } = require('child_process');
+  const ngcProcess = spawn(ngcPath, args, { stdio: 'inherit', shell: true });
+  ngcProcess.on('close', (code) => {
+    resolve(code);
+  });
+  ngcProcess.on('error', (err) => {
+    reject(err);
+  });
 });
 const rollup = require('rollup');
 const rollupUglify = require('rollup-plugin-uglify');
@@ -45,7 +49,7 @@ const rollupCommonjs = require('rollup-plugin-commonjs');
 const gulpInlineNgTemplate = require('gulp-inline-ng2-template');
 
 /** Sass style */
-const sass = require('node-sass');
+const sass = require('sass');
 const cssnano = require('cssnano');
 const postcss = require('postcss');
 const autoprefixer = require('autoprefixer');
@@ -72,7 +76,6 @@ const {
   series,
   watch
 } = require('gulp');
-const { sequence } = require('@angular/animations');
 const argv = yargs
   .option('version', {
     alias: 'v',
@@ -181,10 +184,9 @@ const styleProcessor = (stylePath, ext, styleFile, callback) => {
   };
 
   if (/\.(scss|sass)$/.test(ext[0])) {
-    let sassObj = sass.renderSync({ file: stylePath });
-    if (sassObj && sassObj['css']) {
-      let css = sassObj.css.toString('utf8');
-      postProcessCss(css);
+    let sassObj = sass.compile(stylePath);
+    if (sassObj && sassObj.css) {
+      postProcessCss(sassObj.css);
     }
   } else if (/\.css$/.test(ext[0])) {
     postProcessCss(styleFile);
@@ -328,9 +330,9 @@ async function ngCompile() {
 //   runSequence('lint', 'pre-compile', 'inline-templates', 'ng-compile', cb);
 // });
 
-// const compile = sequence(lint, preCompile, inlineTemplates, ngCompile)
+// const compile = series(lint, preCompile, inlineTemplates, ngCompile)
 function compile(cb) {
-  sequence(lint, preCompile, inlineTemplates, ngCompile, cb);
+  runSequence(lint, preCompile, inlineTemplates, ngCompile, cb);
 }
 
 // Build the 'dist' folder (without publishing it to NPM)
@@ -654,10 +656,24 @@ const execDemoCmd = (args,opts) => {
 //     if (!results.success) throw new Error('There are test failures!');
 //   });
 // });
-function test(cb) {
-  let isTravis = !!process.env.TRAVIS;
-  return jestCli.runCLI({ config: require('./package.json').jest, coverage: true, runInBand: isTravis, ci: isTravis }, ".").then(({ results }) => {
-    if (!results.success) throw new Error('There are test failures!');
+function test() {
+  return new Promise((resolve, reject) => {
+    const isTravis = !!process.env.TRAVIS;
+    const jestPath = helpers.root('node_modules', '.bin', 'jest');
+    const args = ['--coverage'];
+    if (isTravis) {
+      args.push('--runInBand', '--ci');
+    }
+    const { spawn } = require('child_process');
+    const jestProcess = spawn(jestPath, args, { stdio: 'inherit', shell: true });
+    jestProcess.on('close', (code) => {
+      if (code !== 0) {
+        reject(new Error('There are test failures!'));
+      } else {
+        resolve();
+      }
+    });
+    jestProcess.on('error', reject);
   });
 }
 // task('test:ci', ['clean'], (cb) => {

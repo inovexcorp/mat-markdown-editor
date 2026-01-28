@@ -1,0 +1,11 @@
+.toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  gap: 5px;
+}
+
+.flex-spacer {
+  display: flex;
+}
